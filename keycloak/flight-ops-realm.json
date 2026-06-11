@@ -1,0 +1,91 @@
+{
+  "realm": "flight-ops",
+  "enabled": true,
+  "registrationAllowed": false,
+  "roles": {
+    "realm": [
+      {
+        "name": "flight-viewer",
+        "description": "Ucus verilerini sadece okuyabilir (GET)"
+      },
+      {
+        "name": "flight-admin",
+        "description": "Ucus verilerini olusturabilir, guncelleyebilir, silebilir"
+      }
+    ]
+  },
+  "users": [
+    {
+      "username": "opsadmin",
+      "enabled": true,
+      "firstName": "Operasyon",
+      "lastName": "Admin",
+      "email": "opsadmin@example.com",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "opsadmin",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["flight-admin", "flight-viewer"]
+    },
+    {
+      "username": "opsviewer",
+      "enabled": true,
+      "firstName": "Operasyon",
+      "lastName": "Izleyici",
+      "email": "opsviewer@example.com",
+      "emailVerified": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "opsviewer",
+          "temporary": false
+        }
+      ],
+      "realmRoles": ["flight-viewer"]
+    },
+    {
+      "username": "service-account-flight-camel",
+      "enabled": true,
+      "serviceAccountClientId": "flight-camel",
+      "realmRoles": ["flight-admin"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "flight-frontend",
+      "name": "Flight Ops UI",
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://localhost:5173/*"],
+      "webOrigins": ["http://localhost:5173"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:5173/*"
+      }
+    },
+    {
+      "clientId": "flight-service",
+      "name": "Flight Service (token dogrulayan taraf)",
+      "protocol": "openid-connect",
+      "bearerOnly": true
+    },
+    {
+      "clientId": "flight-camel",
+      "name": "Camel Entegrasyon Katmani",
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "camel-secret",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true
+    }
+  ]
+}

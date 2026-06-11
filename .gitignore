@@ -1,0 +1,17 @@
+# Build ciktilar
+target/
+dist/
+node_modules/
+
+# Calisma zamani loglari (Promtail -> Loki'ye gider, repoya girmez)
+logs/
+*.log
+
+# Lokal ortam dosyalari
+.env
+.env.local
+
+# IDE
+.idea/
+.vscode/
+*.iml

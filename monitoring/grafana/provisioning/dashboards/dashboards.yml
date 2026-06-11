@@ -1,0 +1,11 @@
+# /var/lib/grafana/dashboards altindaki JSON dosyalarini otomatik yukler.
+apiVersion: 1
+
+providers:
+  - name: flight-ops
+    folder: Flight Ops
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/dashboards

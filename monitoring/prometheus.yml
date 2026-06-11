@@ -1,0 +1,27 @@
+# Prometheus scrape config — Flight Operations
+#
+# Servisler dev modda HOST makinede kosar (mvn quarkus:dev), Prometheus ise
+# Docker icinde. Bu yuzden hedefler "host.docker.internal" uzerinden tanimli;
+# compose dosyasindaki extra_hosts satiri bu adi Linux'ta da cozumler.
+# Production'da servisler de container olursa hedefler servis adlarina cevrilir
+# (orn. flight-worker:8080).
+
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+
+scrape_configs:
+  - job_name: flight-worker
+    metrics_path: /q/metrics
+    static_configs:
+      - targets: ["host.docker.internal:8080"]
+
+  - job_name: flight-service
+    metrics_path: /q/metrics
+    static_configs:
+      - targets: ["host.docker.internal:8081"]
+
+  - job_name: flight-camel
+    metrics_path: /q/metrics
+    static_configs:
+      - targets: ["host.docker.internal:8082"]

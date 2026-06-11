@@ -1,0 +1,35 @@
+# Promtail: her modulun kendi logs/ klasorunu izler, satirlari Loki'ye gonderir.
+# "service" etiketi dosyaya gore atanir; Grafana'da {service="flight-worker"} gibi sorgulanir.
+
+server:
+  http_listen_port: 9080
+  grpc_listen_port: 0
+
+positions:
+  filename: /tmp/positions.yaml
+
+clients:
+  - url: http://loki:3100/loki/api/v1/push
+
+scrape_configs:
+  - job_name: flight-services
+    static_configs:
+      - targets: [localhost]
+        labels:
+          service: flight-worker
+          __path__: /var/log/flight/worker/flight-worker.log
+      - targets: [localhost]
+        labels:
+          service: flight-service
+          __path__: /var/log/flight/service/flight-service.log
+      - targets: [localhost]
+        labels:
+          service: flight-camel
+          __path__: /var/log/flight/camel/flight-camel.log
+    pipeline_stages:
+      # Quarkus varsayilan formatindan log seviyesini cikar ve etiket yap:
+      # "2026-06-12 00:13:44,480 INFO  [io.quarkus] ..."
+      - regex:
+          expression: '^\S+ \S+ (?P<level>[A-Z]+) '
+      - labels:
+          level:
